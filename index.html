@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delta Upsilon | Carnegie Mellon University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-delta">Δ</span>
+                <span class="logo-upsilon">Υ</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#pillars" class="nav-link">Our Pillars</a></li>
+                <li><a href="#brotherhood" class="nav-link">Brotherhood</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#rush" class="nav-link active-cta">Rush</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <canvas id="particles"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">Est. 1834 • Carnegie Mellon Chapter</div>
+            <div class="hero-greek-watermark">ΔΥ</div>
+            <h1 class="hero-title glitch-wrapper">
+                <span class="title-line" data-text="Delta">Delta</span>
+                <span class="title-line accent" data-text="Upsilon">Upsilon</span>
+            </h1>
+            <p class="hero-motto">"Dikaia Upotheke" — Justice, Our Foundation</p>
+            <p class="hero-description">
+                Building men of character through friendship, scholarship, and service at Carnegie Mellon University.
+            </p>
+            <div class="hero-cta">
+                <a href="#rush" class="btn btn-primary">Join Rush 2026</a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Who We Are</span>
+                <h2 class="section-title">A Legacy of <span class="accent">Excellence</span></h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-content">
+                    <p class="about-lead">
+                        Delta Upsilon is North America's oldest non-secret, non-hazing fraternity. 
+                        Founded at Williams College in 1834, we stand apart as a brotherhood built on 
+                        transparency, integrity, and genuine friendship.
+                    </p>
+                    <p>
+                        At Carnegie Mellon, our chapter embodies the university's spirit of innovation 
+                        while honoring the timeless values that have defined Delta Upsilon for nearly 
+                        two centuries. We are engineers, artists, scientists, and entrepreneurs united 
+                        by a common purpose.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">190+</span>
+                            <span class="stat-label">Years of Brotherhood</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">80+</span>
+                            <span class="stat-label">Active Chapters</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">130K+</span>
+                            <span class="stat-label">Lifetime Members</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="visual-card">
+                        <div class="greek-letters">ΔΥ</div>
+                        <div class="visual-text">Non-Secret Since 1834</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillars Section -->
+    <section id="pillars" class="pillars">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">Our Foundation</span>
+                <h2 class="section-title">The Four <span class="accent">Pillars</span></h2>
+                <p class="section-subtitle">
+                    Every Delta Upsilon man is built upon these foundational principles
+                </p>
+            </div>
+            <div class="pillars-grid">
+                <div class="pillar-column" data-pillar="1">
+                    <div class="pillar-capital">
+                        <div class="capital-top"></div>
+                        <div class="capital-scroll capital-scroll-left"></div>
+                        <div class="capital-scroll capital-scroll-right"></div>
+                        <div class="capital-neck"></div>
+                    </div>
+                    <div class="pillar-shaft">
+                        <div class="shaft-flutes"></div>
+                        <div class="pillar-content">
+                            <div class="pillar-icon">🤝</div>
+                            <h3 class="pillar-title">Friendship</h3>
+                            <p class="pillar-desc">
+                                Bonds that last a lifetime, extending beyond college into lifelong brotherhood.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pillar-base">
+                        <div class="base-torus"></div>
+                        <div class="base-plinth"></div>
+                    </div>
+                </div>
+                <div class="pillar-column" data-pillar="2">
+                    <div class="pillar-capital">
+                        <div class="capital-top"></div>
+                        <div class="capital-scroll capital-scroll-left"></div>
+                        <div class="capital-scroll capital-scroll-right"></div>
+                        <div class="capital-neck"></div>
+                    </div>
+                    <div class="pillar-shaft">
+                        <div class="shaft-flutes"></div>
+                        <div class="pillar-content">
+                            <div class="pillar-icon">⚔️</div>
+                            <h3 class="pillar-title">Character</h3>
+                            <p class="pillar-desc">
+                                Building men of integrity who lead with honor in every aspect of life.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pillar-base">
+                        <div class="base-torus"></div>
+                        <div class="base-plinth"></div>
+                    </div>
+                </div>
+                <div class="pillar-column" data-pillar="3">
+                    <div class="pillar-capital">
+                        <div class="capital-top"></div>
+                        <div class="capital-scroll capital-scroll-left"></div>
+                        <div class="capital-scroll capital-scroll-right"></div>
+                        <div class="capital-neck"></div>
+                    </div>
+                    <div class="pillar-shaft">
+                        <div class="shaft-flutes"></div>
+                        <div class="pillar-content">
+                            <div class="pillar-icon">💡</div>
+                            <h3 class="pillar-title">Culture</h3>
+                            <p class="pillar-desc">
+                                Embracing diverse perspectives and fostering intellectual growth.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pillar-base">
+                        <div class="base-torus"></div>
+                        <div class="base-plinth"></div>
+                    </div>
+                </div>
+                <div class="pillar-column" data-pillar="4">
+                    <div class="pillar-capital">
+                        <div class="capital-top"></div>
+                        <div class="capital-scroll capital-scroll-left"></div>
+                        <div class="capital-scroll capital-scroll-right"></div>
+                        <div class="capital-neck"></div>
+                    </div>
+                    <div class="pillar-shaft">
+                        <div class="shaft-flutes"></div>
+                        <div class="pillar-content">
+                            <div class="pillar-icon">⚖️</div>
+                            <h3 class="pillar-title">Justice</h3>
+                            <p class="pillar-desc">
+                                Our foundation. Standing for what is right and creating positive change.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pillar-base">
+                        <div class="base-torus"></div>
+                        <div class="base-plinth"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pillars-floor"></div>
+        </div>
+    </section>
+
+    <!-- Brotherhood Section -->
+    <section id="brotherhood" class="brotherhood">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Community</span>
+                <h2 class="section-title">The <span class="accent">Brotherhood</span></h2>
+            </div>
+            <div class="brotherhood-content">
+                <div class="brotherhood-text">
+                    <p class="lead">
+                        Our chapter brings together some of CMU's most driven and diverse students. 
+                        From computer science to fine arts, business to engineering—we represent 
+                        the full spectrum of Carnegie Mellon's academic excellence.
+                    </p>
+                    <div class="brotherhood-highlights">
+                        <div class="highlight">
+                            <div class="highlight-icon">🎓</div>
+                            <div class="highlight-content">
+                                <h4>Academic Excellence</h4>
+                                <p>Average GPA above university average with dedicated study hours and peer tutoring</p>
+                            </div>
+                        </div>
+                        <div class="highlight">
+                            <div class="highlight-icon">🤝</div>
+                            <div class="highlight-content">
+                                <h4>Alumni Network</h4>
+                                <p>Access to 130,000+ brothers worldwide in every industry imaginable</p>
+                            </div>
+                        </div>
+                        <div class="highlight">
+                            <div class="highlight-icon">🌟</div>
+                            <div class="highlight-content">
+                                <h4>Leadership Development</h4>
+                                <p>Officers, committee heads, and campus leaders shaping CMU</p>
+                            </div>
+                        </div>
+                        <div class="highlight">
+                            <div class="highlight-icon">💪</div>
+                            <div class="highlight-content">
+                                <h4>No Hazing. Ever.</h4>
+                                <p>A founding principle since 1834—we build up, never tear down</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="brotherhood-visual">
+                    <div class="visual-collage">
+                        <div class="collage-item item-1">
+                            <div class="collage-placeholder">Chapter Events</div>
+                        </div>
+                        <div class="collage-item item-2">
+                            <div class="collage-placeholder">Brotherhood</div>
+                        </div>
+                        <div class="collage-item item-3">
+                            <div class="collage-placeholder">Service</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="events">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">Get Involved</span>
+                <h2 class="section-title">Chapter <span class="accent">Events</span></h2>
+                <p class="section-subtitle">
+                    From philanthropy to socials, there's always something happening at DU
+                </p>
+            </div>
+            <div class="events-grid">
+                <div class="event-card featured">
+                    <div class="event-tag">Philanthropy</div>
+                    <h3>DU Service Day</h3>
+                    <p>Annual community service event partnering with local Pittsburgh organizations</p>
+                    <span class="event-date">Every Semester</span>
+                </div>
+                <div class="event-card">
+                    <div class="event-tag">Social</div>
+                    <h3>Founder's Day</h3>
+                    <p>Celebrating 190+ years of Delta Upsilon with alumni and brothers</p>
+                    <span class="event-date">November</span>
+                </div>
+                <div class="event-card">
+                    <div class="event-tag">Brotherhood</div>
+                    <h3>Formal Weekend</h3>
+                    <p>Annual formal celebration bringing together the chapter</p>
+                    <span class="event-date">Spring</span>
+                </div>
+                <div class="event-card">
+                    <div class="event-tag">Academic</div>
+                    <h3>Study Sessions</h3>
+                    <p>Weekly collaborative study hours and exam prep sessions</p>
+                    <span class="event-date">Weekly</span>
+                </div>
+                <div class="event-card">
+                    <div class="event-tag">Athletics</div>
+                    <h3>Intramural Sports</h3>
+                    <p>Competing across multiple IM leagues with chapter teams</p>
+                    <span class="event-date">Year-Round</span>
+                </div>
+                <div class="event-card">
+                    <div class="event-tag">Professional</div>
+                    <h3>Career Nights</h3>
+                    <p>Alumni panels and networking events for career development</p>
+                    <span class="event-date">Monthly</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rush Section -->
+    <section id="rush" class="rush">
+        <div class="rush-bg"></div>
+        <div class="container">
+            <div class="rush-content">
+                <div class="rush-info">
+                    <span class="section-tag light">Spring 2026</span>
+                    <h2 class="rush-title">Ready to <span class="accent">Rush</span>?</h2>
+                    <p class="rush-desc">
+                        Join us for Rush Week and discover what makes Delta Upsilon different. 
+                        No pressure, no obligations—just come meet the brothers and see if 
+                        DU is right for you.
+                    </p>
+                    <div class="rush-dates">
+                        <div class="rush-date">
+                            <span class="date-day">Mon</span>
+                            <span class="date-event">Meet the Brothers BBQ</span>
+                        </div>
+                        <div class="rush-date">
+                            <span class="date-day">Wed</span>
+                            <span class="date-event">Game Night</span>
+                        </div>
+                        <div class="rush-date">
+                            <span class="date-day">Fri</span>
+                            <span class="date-event">Invite-Only Dinner</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rush-form">
+                    <h3>Get Rush Updates</h3>
+                    <form id="rushForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="CMU Email" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="year" required>
+                                <option value="" disabled selected>Class Year</option>
+                                <option value="2029">Class of 2029</option>
+                                <option value="2028">Class of 2028</option>
+                                <option value="2027">Class of 2027</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Sign Up for Rush</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-delta">Δ</span>
+                        <span class="logo-upsilon">Υ</span>
+                    </div>
+                    <p>Delta Upsilon Fraternity<br>Carnegie Mellon University</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                <circle cx="12" cy="12" r="4"/>
+                                <circle cx="18" cy="6" r="1"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+                                <rect x="2" y="9" width="4" height="12"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#pillars">Our Pillars</a></li>
+                        <li><a href="#brotherhood">Brotherhood</a></li>
+                        <li><a href="#rush">Rush</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://www.deltau.org" target="_blank">DU International</a></li>
+                        <li><a href="https://www.cmu.edu" target="_blank">Carnegie Mellon</a></li>
+                        <li><a href="#">Alumni Portal</a></li>
+                        <li><a href="#">Chapter History</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p>Carnegie Mellon University<br>Pittsburgh, PA 15213</p>
+                    <a href="mailto:du@cmu.edu">du@cmu.edu</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Delta Upsilon — Carnegie Mellon Chapter. All rights reserved.</p>
+                <p class="motto">"Dikaia Upotheke" — Justice, Our Foundation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
