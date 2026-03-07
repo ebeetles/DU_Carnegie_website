@@ -1399,6 +1399,43 @@ section {
     }
 }
 
+/* Custom Selection Color */
+::selection {
+    background: var(--du-gold);
+    color: var(--du-blue-dark);
+}
+
+/* Spotlight Glow Effect for Cards */
+.event-card, .pillar-shaft, .visual-card, .collage-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.event-card::before, 
+.pillar-shaft::before, 
+.visual-card::before, 
+.collage-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+        rgba(212, 175, 55, 0.15), 
+        transparent 40%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.event-card:hover::before, 
+.pillar-shaft:hover::before, 
+.visual-card:hover::before, 
+.collage-item:hover::before {
+    opacity: 1;
+}
+
 /* Scroll Progress Bar */
 .scroll-progress {
     position: fixed;

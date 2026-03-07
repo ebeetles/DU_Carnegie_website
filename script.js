@@ -13,7 +13,34 @@ document.addEventListener('DOMContentLoaded', () => {
     initTiltCards();
     initTextReveal();
     initScrollProgress();
+    initHeroParallax();
 });
+
+// Hero Shape Mouse Parallax
+function initHeroParallax() {
+    const hero = document.querySelector('.hero');
+    const shapes = document.querySelectorAll('.shape');
+    if (!hero || shapes.length === 0) return;
+
+    hero.addEventListener('mousemove', (e) => {
+        const x = e.clientX / window.innerWidth - 0.5;
+        const y = e.clientY / window.innerHeight - 0.5;
+
+        shapes.forEach((shape, index) => {
+            const depth = (index + 1) * 30;
+            const moveX = x * depth;
+            const moveY = y * depth;
+            shape.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+    });
+
+    hero.addEventListener('mouseleave', () => {
+        shapes.forEach(shape => {
+            shape.style.transform = 'translate(0, 0)';
+            shape.style.transition = 'transform 0.6s ease-out';
+        });
+    });
+}
 
 // Scroll Progress Bar
 function initScrollProgress() {
@@ -513,6 +540,10 @@ function initTiltCards() {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
+
+            // Spotlight coordinate
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
 
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
