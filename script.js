@@ -14,8 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initTextReveal();
     initScrollProgress();
     initHeroParallax();
-    initCustomCursor();
-    initMagneticButtons();
 });
 
 // Hero Shape Mouse Parallax
@@ -656,78 +654,4 @@ function activateEasterEgg() {
     setTimeout(() => {
         document.body.style.animation = '';
     }, 5000);
-}
-
-// Custom Cursor
-function initCustomCursor() {
-    const dotWrapper = document.getElementById('cursor-dot-wrapper');
-    const outlineWrapper = document.getElementById('cursor-outline-wrapper');
-    
-    if (!dotWrapper || !outlineWrapper) return;
-
-    let cursorX = -100;
-    let cursorY = -100;
-    let outlineX = -100;
-    let outlineY = -100;
-    let isMoving = false;
-
-    window.addEventListener('mousemove', (e) => {
-        cursorX = e.clientX;
-        cursorY = e.clientY;
-        if (!isMoving) {
-            isMoving = true;
-            dotWrapper.style.opacity = 1;
-            outlineWrapper.style.opacity = 1;
-        }
-    });
-
-    function animate() {
-        // Dot movement (snappy)
-        dotWrapper.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
-        
-        // Outline movement (smooth lag)
-        outlineX += (cursorX - outlineX) * 0.15;
-        outlineY += (cursorY - outlineY) * 0.15;
-        outlineWrapper.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
-        
-        requestAnimationFrame(animate);
-    }
-    animate();
-
-    // Hover effects for all interactive elements
-    const interactive = 'a, button, .nav-link, .btn, .event-card, .pillar-shaft, .visual-card, .collage-item, input, select';
-    const elements = document.querySelectorAll(interactive);
-    
-    elements.forEach(el => {
-        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-    });
-
-    window.addEventListener('mousedown', () => document.body.classList.add('cursor-active'));
-    window.addEventListener('mouseup', () => document.body.classList.remove('cursor-active'));
-
-    document.addEventListener('mouseleave', () => {
-        dotWrapper.style.opacity = 0;
-        outlineWrapper.style.opacity = 0;
-        isMoving = false;
-    });
-}
-
-// Magnetic Buttons
-function initMagneticButtons() {
-    const buttons = document.querySelectorAll('.btn, .nav-logo, .social-links a');
-    
-    buttons.forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            
-            btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-        });
-        
-        btn.addEventListener('mouseleave', () => {
-            btn.style.transform = `translate(0, 0)`;
-        });
-    });
 }
