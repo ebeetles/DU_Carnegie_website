@@ -352,9 +352,11 @@ function updateActiveNavLink() {
 updateActiveNavLink();
 
 // Add subtle hover effects to cards
-document.querySelectorAll('.pillar-card, .event-card, .highlight').forEach(card => {
+document.querySelectorAll('.pillar-column, .event-card, .highlight').forEach(card => {
     card.addEventListener('mouseenter', function() {
-        this.style.transition = 'all 0.3s ease';
+        if (!this.classList.contains('pillar-column')) {
+            this.style.transition = 'all 0.3s ease';
+        }
     });
 });
 
@@ -530,10 +532,12 @@ function animateCounter(element, target, suffix) {
     step();
 }
 
-
 // 3D Tilt Cards
 function initTiltCards() {
-    const cards = document.querySelectorAll('.event-card, .collage-item, .visual-card');
+    const cards = document.querySelectorAll('.event-card, .collage-item, .visual-card, .highlight, .pillar-shaft');
+
+    // Skip tilt on touch devices
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
     cards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
@@ -545,16 +549,21 @@ function initTiltCards() {
             card.style.setProperty('--mouse-x', `${x}px`);
             card.style.setProperty('--mouse-y', `${y}px`);
 
+            // Only tilt if it's not a pillar shaft and NOT a touch device
+            if (card.classList.contains('pillar-shaft') || isTouch) return;
+
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
 
             const rotateX = (y - centerY) / 10;
             const rotateY = (centerX - x) / 10;
 
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+            card.style.transition = 'none'; // Smooth movement without lag
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
         });
 
         card.addEventListener('mouseleave', () => {
+            card.style.transition = 'all 0.5s ease';
             card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
         });
     });
