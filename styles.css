@@ -1399,6 +1399,19 @@ section {
     }
 }
 
+/* Scroll Progress Bar */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(to right, var(--du-gold-dark), var(--du-gold), var(--du-gold-light));
+    z-index: 2000;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    transition: width 0.1s ease;
+}
+
 /* ========================================
    Animations & Cool Effects
    ======================================== */
@@ -1745,28 +1758,246 @@ section {
 }
 
 
-/* Custom Selection Color */
-::selection {
-    background: var(--du-gold);
-    color: var(--du-blue-dark);
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
 }
 
-/* Link Underline Animation */
-.footer-links a {
+::-webkit-scrollbar-track {
+    background: var(--gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--du-blue-light);
+    border-radius: 5px;
+    border: 2px solid var(--gray-100);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--du-gold);
+}
+
+/* Preloader */
+.preloader {
+    position: fixed;
+    inset: 0;
+    background: var(--du-blue-dark);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+    color: var(--du-gold);
+}
+
+.loader-logo {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    animation: pulse 2s infinite;
+}
+
+.loader-line {
+    width: 0;
+    height: 2px;
+    background: var(--du-gold);
+    margin: 0 auto;
+    animation: lineGrow 1.5s ease-in-out forwards;
+}
+
+@keyframes lineGrow {
+    to { width: 100px; }
+}
+
+/* Enhanced Hero Title */
+.hero-title {
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: var(--space-lg);
+    color: var(--white);
+}
+
+.title-line {
+    display: block;
+    background: linear-gradient(to right, var(--white) 0%, var(--gray-300) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.title-line.accent {
+    background: linear-gradient(to right, var(--du-gold) 0%, var(--du-gold-light) 50%, var(--du-gold) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+/* Pillar Glow Effect */
+.pillar-column:hover .pillar-shaft {
+    box-shadow: 
+        inset 8px 0 20px rgba(0,0,0,0.15),
+        inset -8px 0 20px rgba(0,0,0,0.15),
+        0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+.pillar-column:hover .pillar-icon {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+}
+
+/* Brotherhood Abstract Collage */
+.visual-collage {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    gap: var(--space-sm);
+    height: 500px;
     position: relative;
 }
 
-.footer-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: var(--du-gold);
-    transition: width 0.3s ease;
+.collage-item {
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: var(--shadow-md);
 }
 
-.footer-links a:hover::after {
+.collage-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 36, 99, 0.8), transparent);
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.collage-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--shadow-xl);
+    z-index: 2;
+}
+
+.collage-item:hover::after {
+    opacity: 0.3;
+}
+
+.collage-content {
+    position: absolute;
+    bottom: var(--space-md);
+    left: var(--space-md);
+    right: var(--space-md);
+    z-index: 2;
+    color: var(--white);
+    transform: translateY(10px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.collage-item:hover .collage-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.collage-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--du-gold);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.collage-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+/* Grid Layout for Collage */
+.item-1 {
+    grid-column: 1 / 8;
+    grid-row: 1 / 7;
+    background-color: var(--du-blue);
+    background-image: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 20%);
+}
+
+.item-2 {
+    grid-column: 8 / 13;
+    grid-row: 1 / 6;
+    background-color: var(--du-gold-dark);
+}
+
+.item-3 {
+    grid-column: 1 / 6;
+    grid-row: 7 / 13;
+    background-color: var(--gray-800);
+}
+
+.item-4 {
+    grid-column: 6 / 13;
+    grid-row: 6 / 13;
+    background-color: var(--du-blue-light);
+}
+
+/* Geometric Decorations for Collage Items */
+.geo-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+}
+
+.geo-line {
+    position: absolute;
+    background: rgba(212, 175, 55, 0.3);
+}
+
+.item-1 .geo-circle {
+    width: 150px;
+    height: 150px;
+    top: -30px;
+    right: -30px;
+}
+
+.item-2 .geo-line {
+    width: 2px;
+    height: 100%;
+    left: 20%;
+    transform: rotate(15deg);
+}
+
+.item-3 .geo-circle {
+    width: 80px;
+    height: 80px;
+    bottom: 20%;
+    left: 20%;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    background: transparent;
+}
+
+.item-4 .geo-line {
     width: 100%;
+    height: 2px;
+    top: 50%;
+    background: rgba(255,255,255,0.1);
 }

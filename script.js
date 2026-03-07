@@ -2,6 +2,7 @@
 // Website JavaScript
 
 document.addEventListener('DOMContentLoaded', () => {
+    initPreloader();
     initNavbar();
     initMobileMenu();
     initSmoothScroll();
@@ -9,10 +10,38 @@ document.addEventListener('DOMContentLoaded', () => {
     initRushForm();
     initParticles();
     initAnimatedCounters();
-    initMagneticButtons();
     initTiltCards();
     initTextReveal();
+    initScrollProgress();
 });
+
+// Scroll Progress Bar
+function initScrollProgress() {
+    const progressBar = document.getElementById('scroll-progress');
+    if (!progressBar) return;
+
+    window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        progressBar.style.width = scrolled + '%';
+    });
+}
+
+// Preloader
+function initPreloader() {
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 800);
+        });
+    }
+}
 
 // Navbar scroll effect
 function initNavbar() {
@@ -475,28 +504,9 @@ function animateCounter(element, target, suffix) {
 }
 
 
-// Magnetic Buttons
-function initMagneticButtons() {
-    const buttons = document.querySelectorAll('.btn');
-
-    buttons.forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-
-            btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
-        });
-
-        btn.addEventListener('mouseleave', () => {
-            btn.style.transform = 'translate(0, 0)';
-        });
-    });
-}
-
 // 3D Tilt Cards
 function initTiltCards() {
-    const cards = document.querySelectorAll('.event-card');
+    const cards = document.querySelectorAll('.event-card, .collage-item, .visual-card');
 
     cards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
